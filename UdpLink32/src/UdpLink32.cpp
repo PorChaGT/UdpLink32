@@ -19,3 +19,20 @@ void UdpLink32::begin(const char* SSID, const char* password, bool verbose) {
     }
     _udp.begin(_port);
 }
+
+void UdpLink32::update() {
+    int packetSize = _udp.parsePacket();
+    if (packetSize) {
+        int len = _udp.read(_buffer, sizeof(_buffer) - 1);
+        if (len > 0) {
+            _buffer[len] = '\0';
+            parsePacket(_buffer);
+            isConnected = true;
+            _lastPacketTime = millis();
+        }
+    }
+    
+    if (isConnected && (millis() - _lastPacketTime > disconnectMs)) {
+        isConnected = false;
+    }
+}

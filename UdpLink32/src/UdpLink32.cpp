@@ -36,3 +36,47 @@ void UdpLink32::update() {
         isConnected = false;
     }
 }
+float UdpLink32::tokenToFloat(int token) {
+    return (static_cast<float>(token) - 100.0f) / 100.0f;
+}
+
+bool UdpLink32::tokenToBool(int token) {
+    return token == 1;
+}
+
+void UdpLink32::parsePacket(char* packet) {
+    // Format: DPadLeft,DPadRight,DPadUp,DPadDown,ButtonSquare,ButtonTriangle,ButtonCircle,ButtonCross,ButtonSelect,ButtonStart,LeftStickX,LeftStickY,RightStickX,RightStickY,LeftShoulder,LeftTrigger,LeftStickButton,RightShoulder,RightTrigger,RightStickButton
+    char* tokens[20] = {nullptr};
+    int tokenCount = 0;
+
+    char* tok = strtok(packet, ",");
+    while (tok != nullptr && tokenCount < 20) {
+        tokens[tokenCount++] = tok;
+        tok = strtok(nullptr, ",");
+    }
+
+    if (tokenCount < 20) {
+        return;
+    }
+
+    state.DPadLeft         = tokenToBool(atoi(tokens[0]));
+    state.DPadRight        = tokenToBool(atoi(tokens[1]));
+    state.DPadUp           = tokenToBool(atoi(tokens[2]));
+    state.DPadDown         = tokenToBool(atoi(tokens[3]));
+    state.ButtonSquare     = tokenToBool(atoi(tokens[4]));
+    state.ButtonTriangle   = tokenToBool(atoi(tokens[5]));
+    state.ButtonCircle     = tokenToBool(atoi(tokens[6]));
+    state.ButtonCross      = tokenToBool(atoi(tokens[7]));
+    state.ButtonSelect     = tokenToBool(atoi(tokens[8]));
+    state.ButtonStart      = tokenToBool(atoi(tokens[9]));
+    state.LeftStickX       = tokenToFloat(atoi(tokens[10]));
+    state.LeftStickY       = tokenToFloat(atoi(tokens[11]));
+    state.RightStickX      = tokenToFloat(atoi(tokens[12]));
+    state.RightStickY      = tokenToFloat(atoi(tokens[13]));
+    state.LeftShoulder     = tokenToBool(atoi(tokens[14]));
+    state.LeftTrigger      = tokenToFloat(atoi(tokens[15]));
+    state.LeftStickButton  = tokenToBool(atoi(tokens[16]));
+    state.RightShoulder    = tokenToBool(atoi(tokens[17]));
+    state.RightTrigger     = tokenToFloat(atoi(tokens[18]));
+    state.RightStickButton = tokenToBool(atoi(tokens[19]));
+}

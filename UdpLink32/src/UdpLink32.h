@@ -5,27 +5,26 @@
 #include <WiFi.h>
 #include <WiFiUdp.h>
 
-    struct ControllerState {
-        bool DPadLeft = false, DPadRight = false, DPadUp = false, DPadDown = false;
-        bool ButtonSquare = false, ButtonTriangle = false, ButtonCircle = false, ButtonCross = false;
-        bool ButtonSelect = false, ButtonStart = false;
-        int LeftStickX = 0, LeftStickY = 0;
-        int RightStickX = 0, RightStickY = 0;
-        bool LeftShoulder = false;
-        int LeftTrigger = 0;
-        bool LeftStickButton = false;
-        bool RightShoulder = false;
-        int RightTrigger = 0;
-        bool RightStickButton = false;
-    };
-
+struct ControllerState {
+    bool DPadLeft = false, DPadRight = false, DPadUp = false, DPadDown = false;
+    bool ButtonSquare = false, ButtonTriangle = false, ButtonCircle = false, ButtonCross = false;
+    bool ButtonSelect = false, ButtonStart = false;
+    float LeftStickX = 0.0f, LeftStickY = 0.0f;
+    float RightStickX = 0.0f, RightStickY = 0.0f;
+    bool LeftShoulder = false;
+    float LeftTrigger = 0.0f;
+    bool LeftStickButton = false;
+    bool RightShoulder = false;
+    float RightTrigger = 0.0f;
+    bool RightStickButton = false;
+};
 
 class UdpLink32 {
 public:
-    UdpLink32();
-    void begin(const char* SSID, const char* password);
+    UdpLink32(uint16_t port = 4210, uint32_t disconnectMs = 500);
+    void begin(const char* SSID, const char* password, bool verbose = false);
     void update();
-    int disconnectMs = 500;
+    uint32_t disconnectMs = 500;
     bool isConnected = false;
     ControllerState state;
 
@@ -34,8 +33,9 @@ private:
     uint16_t _port = 4210;
     char _buffer[160];
     unsigned long _lastPacketTime = 0;
-    void parsePacket(const char* packet);
-
+    void parsePacket(char* packet);
+    bool tokenToBool(int token);
+    float tokenToFloat(int token);
 };
 
 #endif

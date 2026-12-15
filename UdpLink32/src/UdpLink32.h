@@ -26,7 +26,7 @@ public:
     void update();
     uint32_t disconnectMs = 500;
     bool isConnected = false;
-    ControllerState state;
+    ControllerState State;
 
 private:
     WiFiUDP _udp;

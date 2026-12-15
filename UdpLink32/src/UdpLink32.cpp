@@ -59,24 +59,24 @@ void UdpLink32::parsePacket(char* packet) {
         return;
     }
 
-    state.DPadLeft         = tokenToBool(atoi(tokens[0]));
-    state.DPadRight        = tokenToBool(atoi(tokens[1]));
-    state.DPadUp           = tokenToBool(atoi(tokens[2]));
-    state.DPadDown         = tokenToBool(atoi(tokens[3]));
-    state.ButtonSquare     = tokenToBool(atoi(tokens[4]));
-    state.ButtonTriangle   = tokenToBool(atoi(tokens[5]));
-    state.ButtonCircle     = tokenToBool(atoi(tokens[6]));
-    state.ButtonCross      = tokenToBool(atoi(tokens[7]));
-    state.ButtonSelect     = tokenToBool(atoi(tokens[8]));
-    state.ButtonStart      = tokenToBool(atoi(tokens[9]));
-    state.LeftStickX       = tokenToFloat(atoi(tokens[10]));
-    state.LeftStickY       = tokenToFloat(atoi(tokens[11]));
-    state.RightStickX      = tokenToFloat(atoi(tokens[12]));
-    state.RightStickY      = tokenToFloat(atoi(tokens[13]));
-    state.LeftShoulder     = tokenToBool(atoi(tokens[14]));
-    state.LeftTrigger      = tokenToFloat(atoi(tokens[15]));
-    state.LeftStickButton  = tokenToBool(atoi(tokens[16]));
-    state.RightShoulder    = tokenToBool(atoi(tokens[17]));
-    state.RightTrigger     = tokenToFloat(atoi(tokens[18]));
-    state.RightStickButton = tokenToBool(atoi(tokens[19]));
+    State.DPadLeft         = tokenToBool(atoi(tokens[0]));
+    State.DPadRight        = tokenToBool(atoi(tokens[1]));
+    State.DPadUp           = tokenToBool(atoi(tokens[2]));
+    State.DPadDown         = tokenToBool(atoi(tokens[3]));
+    State.ButtonSquare     = tokenToBool(atoi(tokens[4]));
+    State.ButtonTriangle   = tokenToBool(atoi(tokens[5]));
+    State.ButtonCircle     = tokenToBool(atoi(tokens[6]));
+    State.ButtonCross      = tokenToBool(atoi(tokens[7]));
+    State.ButtonSelect     = tokenToBool(atoi(tokens[8]));
+    State.ButtonStart      = tokenToBool(atoi(tokens[9]));
+    State.LeftStickX       = tokenToFloat(atoi(tokens[10]));
+    State.LeftStickY       = tokenToFloat(atoi(tokens[11]));
+    State.RightStickX      = tokenToFloat(atoi(tokens[12]));
+    State.RightStickY      = tokenToFloat(atoi(tokens[13]));
+    State.LeftShoulder     = tokenToBool(atoi(tokens[14]));
+    State.LeftTrigger      = tokenToFloat(atoi(tokens[15]));
+    State.LeftStickButton  = tokenToBool(atoi(tokens[16]));
+    State.RightShoulder    = tokenToBool(atoi(tokens[17]));
+    State.RightTrigger     = tokenToFloat(atoi(tokens[18]));
+    State.RightStickButton = tokenToBool(atoi(tokens[19]));
 }

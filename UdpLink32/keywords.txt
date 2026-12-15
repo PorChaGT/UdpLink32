@@ -1,0 +1,31 @@
+# Datatypes (KEYWORD1)
+
+UdpLink32   KEYWORD1
+ControllerState KEYWORD1
+
+# Methods and Members (KEYWORD2)
+begin	KEYWORD2
+update	KEYWORD2
+disconnectMs	KEYWORD2
+isConnected	KEYWORD2
+state	KEYWORD2
+DPadLeft	KEYWORD2
+DPadRight	KEYWORD2
+DPadUp	KEYWORD2
+DPadDown	KEYWORD2
+ButtonSquare	KEYWORD2
+ButtonTriangle	KEYWORD2
+ButtonCircle	KEYWORD2
+ButtonCross	KEYWORD2
+ButtonSelect	KEYWORD2
+ButtonStart	KEYWORD2
+LeftStickX	KEYWORD2
+LeftStickY	KEYWORD2
+RightStickX	KEYWORD2
+RightStickY	KEYWORD2
+LeftShoulder	KEYWORD2
+LeftTrigger	KEYWORD2
+LeftStickButton	KEYWORD2
+RightShoulder	KEYWORD2
+RightTrigger	KEYWORD2
+RightStickButton	KEYWORD2
